@@ -1,10 +1,11 @@
 package com.axiangyh.checkrep.demo;
 
 import com.axiangyh.checkrep.annotation.CheckRep;
+import com.axiangyh.checkrep.annotation.CheckRep.*;
 
 import java.util.function.Supplier;
 
-@CheckRep
+@CheckRep({Visibility.PACKAGE_PRIVATE, Visibility.PUBLIC, Visibility.PRIVATE})
 public class DemoStateRecord {
 
     private int value;
@@ -36,5 +37,17 @@ public class DemoStateRecord {
             return;
         }
         System.out.println(1);
+    }
+
+    void testPackagePrivate() {
+
+    }
+
+    private void testPrivate() {
+
+    }
+
+    protected void testProtected() {
+
     }
 }

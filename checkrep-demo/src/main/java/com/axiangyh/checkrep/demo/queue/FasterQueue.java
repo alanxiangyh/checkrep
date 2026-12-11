@@ -64,14 +64,6 @@ public class FasterQueue implements HelpQueue {
         members.add(netid);
     }
 
-    public void joinBuggy(String netid) {
-        if (members.contains(netid)) {
-            throw new IllegalArgumentException(netid + " is in the queue");
-        }
-        inbox.add(netid);
-        // members.add(netid);
-    }
-
     public String next() {
         if (members.isEmpty()) {
             throw new NoSuchElementException("nobody is waiting");

@@ -13,6 +13,7 @@ import com.sun.tools.javac.util.List;
 import com.sun.tools.javac.util.Names;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Set;
 import javax.annotation.processing.AbstractProcessor;
 import javax.annotation.processing.RoundEnvironment;
@@ -61,7 +62,7 @@ public class CheckRepProcessor extends AbstractProcessor {
         switch (mode) {
             case "test": {
                 for (Element element : roundEnvironment.getElementsAnnotatedWith(CheckRep.class)) {
-                    processClass((TypeElement) element);
+                    processClass((TypeElement) element, element.getAnnotation(CheckRep.class));
                 }
                 // Intentional fall through, VerifyRep should be process in all mode
             }
@@ -80,7 +81,7 @@ public class CheckRepProcessor extends AbstractProcessor {
         return true;
     }
 
-    private void processClass(TypeElement type) {
+    private void processClass(TypeElement type, CheckRep annotation) {
         ExecutableElement checkRep = type.getEnclosedElements().stream()
             .filter(element -> element.getKind() == ElementKind.METHOD)
             .map(ExecutableElement.class::cast)
@@ -99,7 +100,7 @@ public class CheckRepProcessor extends AbstractProcessor {
             if (definition instanceof JCTree.JCMethodDecl method && method.body != null) {
                 if (method.name.contentEquals("<init>")) {
                     instrumentConstructor(method);
-                } else if ((method.mods.flags & Flags.PUBLIC) != 0
+                } else if (Arrays.stream(annotation.value()).anyMatch(vis -> vis.isValidFlag(method.mods.flags))
                     && !method.name.contentEquals("checkRep")
                     && (method.mods.flags & Flags.STATIC) == 0) {
                     instrument(method);
