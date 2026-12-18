@@ -1,6 +1,6 @@
 plugins {
     java
-    id("com.axiangyh.checkrep") version "1.0.1"
+    id("com.axiangyh.checkrep") version "2.0.0"
 }
 
 repositories {
