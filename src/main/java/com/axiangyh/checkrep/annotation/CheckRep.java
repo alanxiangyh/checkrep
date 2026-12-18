@@ -7,7 +7,7 @@ import java.lang.annotation.Target;
 import java.lang.reflect.Modifier;
 import java.util.function.Predicate;
 
-@Retention(RetentionPolicy.SOURCE)
+@Retention(RetentionPolicy.CLASS)
 @Target(ElementType.TYPE)
 public @interface CheckRep {
 

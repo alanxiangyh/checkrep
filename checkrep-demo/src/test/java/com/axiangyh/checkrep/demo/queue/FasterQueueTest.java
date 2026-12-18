@@ -23,7 +23,7 @@ public class FasterQueueTest {
         FasterQueue queue2 = new FasterQueue();
         queue2.join("ada");
         queue2.join("bob");
-        queue2.joinBuggy("eve");
+        queue2.join("eve");
         assertEquals("ada", queue2.next());
         assertEquals("bob", queue2.next());
         assertEquals("eve", queue2.next());

@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "com.axiangyh"
-version = "1.0.1"
+version = "2.0.0"
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(21))
@@ -17,6 +17,10 @@ java {
 
 repositories {
     mavenCentral()
+}
+
+dependencies {
+    implementation("org.ow2.asm:asm:9.11.1")
 }
 
 gradlePlugin {
